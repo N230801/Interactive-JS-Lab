@@ -1,14 +1,133 @@
-<!DOCTYPE html>
-<html lang="eng">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Campus Canteen Ordering System</title>
-    </head>
-    <body>
-       <main>
-        
-       </main> 
-    </body>
-</html>
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Canteen Ordering System</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <h2>Campus Canteen</h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#variables">Variables & Scope</a></li>
+                <li><a href="#functions">Functions</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#triggers">Event Triggers</a></li>
+                <li><a href="#popups">Popup Boxes</a></li>
+                <li><a href="#canteen">Food Menu & Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Home Section -->
+        <section id="home">
+            <h1>Welcome to Campus Canteen</h1>
+            <p>Order your favourite food easily from our campus canteen.</p>
+            <p>Learn JavaScript through practical examples and activities.</p>
+        </section>
+
+        <!-- Variables and Scope Section -->
+        <section id="variables">
+            <h2>JavaScript Variables and Scope</h2>
+            <p>Learn about var, let, const and different types of scope.</p>
+
+            <button id="scopeBtn">Explore Variable Scope</button>
+        </section>
+
+        <!-- Functions Section -->
+        <section id="functions">
+            <h2>JavaScript Functions</h2>
+            <p>Learn different types of functions in JavaScript.</p>
+
+            <button id="declarationBtn">Function Declaration</button>
+            <button id="expressionBtn">Function Expression</button>
+            <button id="arrowBtn">Arrow Function</button>
+            <button id="anonymousBtn">Anonymous Function</button>
+            <button id="iifeBtn">IIFE Function</button>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events">
+            <h2>JavaScript Events</h2>
+            <p>Events are actions performed by users on a webpage.</p>
+
+            <button id="mouseBtn">Test Mouse Events</button>
+
+            <input type="text" id="keyInput" placeholder="Type something here">
+
+            <p id="keyResult">Keyboard output will appear here.</p>
+
+            <form id="testForm">
+                <input type="text" id="studentName" placeholder="Enter your name">
+                <button type="submit">Submit</button>
+            </form>
+
+            <p id="formResult"></p>
+        </section>
+
+        <!-- Event Triggers Section -->
+        <section id="triggers">
+            <h2>JavaScript Event Triggers</h2>
+            <p>Learn how JavaScript can handle and trigger events.</p>
+
+            <button id="triggerBtn">Trigger Event</button>
+            <button id="autoAddBtn">Auto Add to Cart</button>
+            <button id="removeBtn">Remove Event Listener</button>
+            <button id="customBtn">Generate Custom Event</button>
+
+            <p id="triggerResult"></p>
+        </section>
+
+        <!-- Popup Boxes Section -->
+        <section id="popups">
+            <h2>JavaScript Popup Boxes</h2>
+            <p>Explore different popup boxes available in JavaScript.</p>
+
+            <button id="alertBtn">Alert Box</button>
+            <button id="confirmBtn">Confirm Order</button>
+            <button id="promptBtn">Enter Customer Name</button>
+
+            <p id="customerResult"></p>
+        </section>
+
+        <!-- Food Menu and Shopping Cart -->
+        <section id="canteen">
+            <h2>Food Menu</h2>
+            <p>Select your favourite food items and add them to your cart.</p>
+
+            <div id="foodMenu"></div>
+
+            <h2>Shopping Cart</h2>
+
+            <div id="cart">
+                <p>Your cart is empty.</p>
+            </div>
+
+            <h3>Bill Details</h3>
+
+            <p>Subtotal: ₹<span id="subtotal">0</span></p>
+            <p>GST: ₹<span id="gst">0</span></p>
+            <p>Discount: ₹<span id="discount">0</span></p>
+            <h3>Final Amount: ₹<span id="finalTotal">0</span></h3>
+
+            <button id="orderBtn">Place Order</button>
+        </section>
+
+    </main>
+
+</body>
+</html>

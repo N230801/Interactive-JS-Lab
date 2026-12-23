@@ -1,0 +1,161 @@
+
+/* Basic styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f3fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header and navigation */
+header {
+    background-color: #4b238a;
+    padding: 18px;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav h2 {
+    color: #ffd43b;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #ffd43b;
+}
+
+/* Main content */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* All sections */
+section {
+    background-color: white;
+    margin: 25px 0;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #4b238a;
+    margin-bottom: 12px;
+}
+
+section p {
+    margin-bottom: 10px;
+}
+
+/* Home section */
+#home {
+    text-align: center;
+    background-color: #eee5ff;
+    padding: 50px 20px;
+}
+
+#home h1 {
+    color: #4b238a;
+    margin-bottom: 12px;
+}
+
+/* Buttons */
+button {
+    background-color: #4b238a;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    margin: 8px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ffd43b;
+    color: #333;
+}
+
+/* Input fields */
+input {
+    padding: 10px;
+    margin: 10px 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Food menu and cart */
+#foodMenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.food-card {
+    background-color: #f5f3fa;
+    border: 1px solid #ddd;
+    padding: 18px;
+    border-radius: 8px;
+    width: 200px;
+}
+
+.food-card h3 {
+    color: #4b238a;
+}
+
+#cart {
+    background-color: #f5f3fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+#canteen h3 {
+    margin-top: 15px;
+    color: #4b238a;
+}
+
+/* Mobile screen styling */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    .food-card {
+        width: 100%;
+    }
+}

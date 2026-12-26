@@ -1,209 +1,365 @@
 
-function exploreScope() {
+"use strict";
 
-    // Global scope
-    const canteen = "Campus Canteen";
+// MODULE 1: VARIABLES AND SCOPE
 
-    function displayCanteen() {
-        console.log("Global Scope:", canteen);
-    }
+var collegeName = "Campus Canteen";
+let studentCount = 100;
+const gstRate = 0.05;
 
-    // Function scope
-    function calculateBill() {
-        let total = 500;
-        console.log("Function Scope:", total);
-    }
+document.getElementById("scopeBtn").addEventListener("click", function () {
+    let localMessage = "This is a block scope variable.";
 
-    // Block scope
-    if (true) {
-        let discount = 50;
-        const gst = 5;
-
-        console.log("Block Scope - Discount:", discount);
-        console.log("Block Scope - GST:", gst);
-    }
-
-    // Lexical scope
-    function cart() {
-        let amount = 1000;
-
-        function displayTotal() {
-            console.log("Lexical Scope:", amount);
-        }
-
-        displayTotal();
-    }
-
-    displayCanteen();
-    calculateBill();
-    cart();
-}
-
-// Button event
-document.getElementById("scopeBtn").addEventListener("click", function() {
-    exploreScope();
+    document.getElementById("scopeResult").textContent =
+        "College: " + collegeName +
+        " | Students: " + studentCount +
+        " | GST: " + (gstRate * 100) + "% | " + localMessage;
 });
 
 
-function welcome() {
-    console.log("Welcome to Campus Canteen");
+// MODULE 2: FUNCTIONS
+
+function greetStudent(name = "Student") {
+    return "Welcome " + name + "!";
 }
-welcome();
 
-
-const add = function() {
-    console.log(10 + 20);
+const addNumbers = (a, b) => {
+    return a + b;
 };
-add();
 
+function calculateTotal(...prices) {
+    let total = 0;
 
-setTimeout(function() {
-    console.log("Anonymous Function Executed");
-}, 2000);
-
-
-const multiply = (a, b) => {
-    return a * b;
-};
-console.log(multiply(5, 4));
-
-
-(function() {
-    console.log("IIFE Executed");
-})();
-
-
-function display(name, age) {
-    console.log("Name:", name);
-    console.log("Age:", age);
-}
-display("Althaf", 20);
-
-
-function square(n) {
-    return n * n;
-}
-let result = square(5);
-console.log("Square:", result);
-
-
-function greet(name = "Student") {
-    console.log("Hello", name);
-}
-greet();
-greet("Althaf");
-
-
-function total(...numbers) {
-    let sum = 0;
-
-    for (let num of numbers) {
-        sum += num;
+    for (let price of prices) {
+        total += price;
     }
 
-    return sum;
-}
-console.log("Total:", total(10, 20, 30, 40));
-
-
-function displayMessage(name, callback) {
-    console.log("Welcome", name);
-    callback();
+    return total;
 }
 
-function message() {
-    console.log("Enjoy your food!");
-}
-displayMessage("Althaf", message);
-
-
-let college = "ABC College";
-
-function showCollege() {
-    console.log(college);
-}
-showCollege();
-
-
-function showAge() {
-    var age = 20;
-    console.log(age);
-}
-showAge();
-
-
-if (true) {
-    let x = 10;
-    const y = 20;
-
-    console.log(x);
-    console.log(y);
+function executeCallback(callback) {
+    return callback("JavaScript");
 }
 
+function factorial(number) {
+    if (number <= 1) {
+        return 1;
+    }
 
-function count(n) {
-    if (n === 0) {
+    return number * factorial(number - 1);
+}
+
+document.getElementById("welcomeBtn").addEventListener("click", function () {
+    document.getElementById("welcomeMessage").textContent =
+        greetStudent("Student");
+});
+
+document.getElementById("normalFunctionBtn").addEventListener("click", function () {
+    document.getElementById("functionResult").textContent =
+        greetStudent("Student");
+});
+
+document.getElementById("arrowFunctionBtn").addEventListener("click", function () {
+    document.getElementById("functionResult").textContent =
+        "Addition of 20 and 30 = " + addNumbers(20, 30);
+});
+
+document.getElementById("callbackBtn").addEventListener("click", function () {
+    let result = executeCallback(function (name) {
+        return "Welcome to " + name;
+    });
+
+    document.getElementById("functionResult").textContent = result;
+});
+
+document.getElementById("recursionBtn").addEventListener("click", function () {
+    document.getElementById("functionResult").textContent =
+        "Factorial of 5 = " + factorial(5);
+});
+
+
+// MODULE 3: EVENTS AND EVENT HANDLING
+
+let clickCount = 0;
+
+document.getElementById("clickBtn").addEventListener("click", function () {
+    clickCount++;
+
+    document.getElementById("mouseResult").textContent =
+        "Button clicked " + clickCount + " times.";
+});
+
+document.getElementById("doubleClickBtn").addEventListener("dblclick", function () {
+    document.getElementById("mouseResult").textContent =
+        "Double click event successfully triggered.";
+});
+
+document.getElementById("keyboardInput").addEventListener("keyup", function (event) {
+    document.getElementById("keyboardResult").textContent =
+        "You typed: " + event.target.value;
+});
+
+document.getElementById("studentForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let name = document.getElementById("studentName").value.trim();
+
+    if (name === "") {
+        document.getElementById("formResult").textContent =
+            "Please enter your name.";
+    } else {
+        document.getElementById("formResult").textContent =
+            "Hello " + name + "! Form submitted successfully.";
+    }
+});
+
+let focusInput = document.getElementById("focusInput");
+
+focusInput.addEventListener("focus", function () {
+    document.getElementById("focusResult").textContent =
+        "Input field is focused.";
+});
+
+focusInput.addEventListener("blur", function () {
+    document.getElementById("focusResult").textContent =
+        "Input field lost focus.";
+});
+
+
+// MODULE 4: EVENT TRIGGERS
+
+let hoverButton = document.getElementById("hoverBtn");
+
+hoverButton.addEventListener("mouseenter", function () {
+    document.getElementById("hoverResult").textContent =
+        "Mouse entered the button.";
+});
+
+hoverButton.addEventListener("mouseleave", function () {
+    document.getElementById("hoverResult").textContent =
+        "Mouse left the button.";
+});
+
+document.getElementById("changeBtn").addEventListener("click", function () {
+    document.body.classList.toggle("changed-background");
+});
+
+window.addEventListener("resize", function () {
+    document.getElementById("resizeResult").textContent =
+        "Window width: " + window.innerWidth + " pixels.";
+});
+
+window.addEventListener("scroll", function () {
+    document.getElementById("scrollResult").textContent =
+        "You have scrolled " + Math.round(window.scrollY) + " pixels.";
+});
+
+
+// MODULE 5: POPUP BOXES
+
+document.getElementById("alertBtn").addEventListener("click", function () {
+    alert("Welcome to Campus Canteen!");
+});
+
+document.getElementById("confirmBtn").addEventListener("click", function () {
+    let answer = confirm("Do you want to continue?");
+
+    if (answer) {
+        document.getElementById("popupResult").textContent =
+            "You selected OK.";
+    } else {
+        document.getElementById("popupResult").textContent =
+            "You selected Cancel.";
+    }
+});
+
+document.getElementById("promptBtn").addEventListener("click", function () {
+    let name = prompt("Enter your name:");
+
+    if (name !== null && name.trim() !== "") {
+        document.getElementById("popupResult").textContent =
+            "Hello " + name.trim() + "!";
+    } else {
+        document.getElementById("popupResult").textContent =
+            "Please enter a valid name.";
+    }
+});
+
+
+// FOOD MENU AND SHOPPING CART
+
+let cartItems = [];
+let discountApplied = false;
+
+function addToCart(name, price) {
+    let existingItem = cartItems.find(function (item) {
+        return item.name === name;
+    });
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cartItems.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    displayCart();
+}
+
+function removeFromCart(name) {
+    cartItems = cartItems.filter(function (item) {
+        return item.name !== name;
+    });
+
+    displayCart();
+}
+
+function calculateBill() {
+    let subtotal = 0;
+
+    for (let item of cartItems) {
+        subtotal += item.price * item.quantity;
+    }
+
+    let gst = subtotal * gstRate;
+    let discount = discountApplied ? subtotal * 0.10 : 0;
+    let finalTotal = subtotal + gst - discount;
+
+    return {
+        subtotal: subtotal,
+        gst: gst,
+        discount: discount,
+        finalTotal: finalTotal
+    };
+}
+
+function displayCart() {
+    let cart = document.getElementById("cart");
+
+    cart.innerHTML = "";
+
+    if (cartItems.length === 0) {
+        cart.textContent = "Your cart is empty.";
+    } else {
+        for (let item of cartItems) {
+            let itemDiv = document.createElement("div");
+            itemDiv.className = "cart-item";
+
+            let itemText = document.createElement("span");
+            itemText.textContent =
+                item.name + " - ₹" + item.price +
+                " x " + item.quantity +
+                " = ₹" + (item.price * item.quantity);
+
+            let removeButton = document.createElement("button");
+            removeButton.textContent = "Remove";
+
+            removeButton.addEventListener("click", function () {
+                removeFromCart(item.name);
+            });
+
+            itemDiv.appendChild(itemText);
+            itemDiv.appendChild(removeButton);
+
+            cart.appendChild(itemDiv);
+        }
+    }
+
+    updateBill();
+}
+
+function updateBill() {
+    let bill = calculateBill();
+
+    document.getElementById("subtotal").textContent =
+        bill.subtotal.toFixed(2);
+
+    document.getElementById("gst").textContent =
+        bill.gst.toFixed(2);
+
+    document.getElementById("discount").textContent =
+        bill.discount.toFixed(2);
+
+    document.getElementById("finalTotal").textContent =
+        bill.finalTotal.toFixed(2);
+}
+
+
+// ADD FOOD USING EVENT DELEGATION
+
+document.getElementById("foodMenu").addEventListener("click", function (event) {
+    if (event.target.classList.contains("addBtn")) {
+        let name = event.target.dataset.name;
+        let price = Number(event.target.dataset.price);
+
+        addToCart(name, price);
+    }
+});
+
+
+// APPLY DISCOUNT
+
+document.getElementById("discountBtn").addEventListener("click", function () {
+    if (cartItems.length === 0) {
+        alert("Please add food items before applying discount.");
         return;
     }
 
-    console.log(n);
-    count(n - 1);
-}
-count(5);
+    discountApplied = true;
+    updateBill();
+
+    document.getElementById("orderResult").textContent =
+        "10% discount applied successfully.";
+});
 
 
-show();
+// CLEAR CART
 
-function show() {
-    console.log("Function Hoisting Example");
-}
+document.getElementById("clearCartBtn").addEventListener("click", function () {
+    cartItems = [];
+    discountApplied = false;
 
+    displayCart();
 
-function calculatePrice(price, quantity) {
-    return price * quantity;
-}
-console.log(calculatePrice(100, 2));
-
-
-let cart = [];
-
-function addToCart(food) {
-    cart.push(food);
-    console.log(food + " added to cart");
-}
-
-addToCart("Burger");
-addToCart("Pizza");
-
-console.log(cart);
+    document.getElementById("orderResult").textContent =
+        "Cart cleared successfully.";
+});
 
 
-function calculateBill(price, quantity) {
-    let subtotal = price * quantity;
-    let gst = subtotal * 0.05;
-    let finalAmount = subtotal + gst;
+// PLACE ORDER
 
-    return finalAmount;
-}
-console.log(calculateBill(100, 2));
-
-
-const discount = (amount, percentage) => {
-    return amount - (amount * percentage / 100);
-};
-console.log(discount(500, 10));
-
-
-function placeOrder() {
-    let choice = confirm("Do you want to place your order?");
-
-    if (choice) {
-        alert("Your order has been placed!");
-    } else {
-        alert("Order cancelled");
+document.getElementById("orderBtn").addEventListener("click", function () {
+    if (cartItems.length === 0) {
+        alert("Your cart is empty. Please add food items.");
+        return;
     }
-}
 
-placeOrder();
+    let bill = calculateBill();
+
+    let confirmation = confirm(
+        "Your final bill is ₹" + bill.finalTotal.toFixed(2) +
+        ". Do you want to place your order?"
+    );
+
+    if (confirmation) {
+        document.getElementById("orderResult").textContent =
+            "Your order has been placed successfully! Total: ₹" +
+            bill.finalTotal.toFixed(2);
+
+        cartItems = [];
+        discountApplied = false;
+
+        displayCart();
+    } else {
+        document.getElementById("orderResult").textContent =
+            "Order cancelled.";
+    }
+});
 
 
+// INITIAL CART DISPLAY
+
+displayCart();

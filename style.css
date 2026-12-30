@@ -1,3 +1,4 @@
+
 :root {
     --wood: #1D1410;
     --spice: #B93822;
@@ -9,6 +10,8 @@
     --text: #2B1E17;
     --muted: #6E5849;
 }
+
+/* Global Reset */
 
 * {
     margin: 0;
@@ -33,41 +36,87 @@ h2,
     font-family: "Cinzel", Georgia, serif;
 }
 
-/* Header + Blended Logo */
+
+/* Header */
 
 header {
-    background: radial-gradient(circle at 50% 35%, rgba(223, 162, 42, 0.2), transparent 60%), var(--wood);
+    position: relative;
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(223, 162, 42, 0.2),
+            transparent 60%
+        ),
+        var(--wood);
+
     color: var(--cream);
     text-align: center;
     padding: 26px 16px 20px;
     border-bottom: 3px solid var(--gold);
 }
 
+
+/* Logo */
+
 .logo-wrap {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     text-decoration: none;
+    z-index: 1;
 }
 
 .logo-img {
+    position: relative;
+    z-index: 1;
+
     width: min(300px, 75vw);
     height: auto;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 16px rgba(223, 162, 42, 0.28));
+
+    filter:
+        drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7))
+        drop-shadow(0 0 16px rgba(223, 162, 42, 0.28));
 }
 
 .logo-tag {
+    position: relative;
+    z-index: 1;
+
     color: var(--gold);
     font-size: 0.8rem;
     letter-spacing: 0.35em;
     margin-top: 2px;
 }
 
+
+/* Particles around Logo */
+
+#logoParticles {
+    position: absolute;
+    inset: -45px -65px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+#logoParticles canvas {
+    display: block;
+    pointer-events: none;
+}
+
+
+/* Tagline */
+
 .tagline {
     color: #E8D7B9;
     font-size: 0.95rem;
     margin-top: 6px;
 }
+
+
+/* Navigation */
 
 nav {
     display: flex;
@@ -92,11 +141,13 @@ nav a:hover {
     color: var(--wood);
 }
 
-/* Layout */
+
+/* Main Layout */
 
 main {
     width: min(1040px, 92%);
     margin: 26px auto;
+
     display: grid;
     gap: 22px;
 }
@@ -114,10 +165,22 @@ h2 {
     margin-bottom: 12px;
 }
 
+
+/* Hero Section */
+
 .hero {
     text-align: center;
-    background: linear-gradient(135deg, #FFF7E2, #FCEAD0);
+    background: linear-gradient(
+        135deg,
+        #FFF7E2,
+        #FCEAD0
+    );
+
     padding: 36px 20px;
+}
+
+.hero h2 {
+    line-height: 1.5;
 }
 
 .hero p {
@@ -125,21 +188,53 @@ h2 {
     margin-bottom: 16px;
 }
 
+
+/* Splitting.js Animation */
+
+.hero h2 .char {
+    display: inline-block;
+
+    animation: royalTextReveal 0.7s ease both;
+
+    animation-delay:
+        calc(var(--char-index) * 25ms);
+}
+
+@keyframes royalTextReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
 /* Buttons */
 
 button,
 .btn {
     display: inline-block;
+
     font-family: inherit;
     font-weight: 800;
     font-size: 0.92rem;
+
     background: var(--spice);
     color: #fff;
+
     border: none;
     padding: 10px 18px;
     border-radius: 8px;
+
     text-decoration: none;
     cursor: pointer;
+
     transition: 0.2s;
 }
 
@@ -166,31 +261,47 @@ button:hover,
     background: #D6C09A;
 }
 
-/* Menu */
+
+/* Food Menu */
 
 .food-menu {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: 18px;
 }
 
 .food-card {
     background: var(--cream);
+
     border: 1px solid var(--border);
     border-radius: 10px;
+
     padding: 14px;
+
     text-align: center;
+
     transition: transform 0.2s;
+    overflow: hidden;
 }
 
 .food-card:hover {
     transform: translateY(-4px);
 }
 
+.food-card h3 {
+    color: var(--text);
+}
+
 .food-card img {
+    display: block;
+
     width: 100%;
     height: 165px;
+
     object-fit: cover;
+
     border-radius: 8px;
     margin-bottom: 10px;
 }
@@ -201,23 +312,56 @@ button:hover,
     margin: 4px 0 10px;
 }
 
-/* Cart & Bill */
+
+/* Simple Parallax Image Wrapper */
+
+.food-card {
+    overflow: hidden;
+}
+
+.food-card .simpleParallax {
+    display: block;
+    width: 100%;
+    height: 165px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.food-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+}
+
+
+/* Shopping Cart */
 
 #cartItems {
     padding: 12px;
+
     background: var(--cream);
+
     border: 1px solid var(--border);
     border-radius: 8px;
+
     color: var(--muted);
 }
 
 .cart-item {
     display: flex;
+
     justify-content: space-between;
     align-items: center;
+
     gap: 10px;
+
     padding: 8px 0;
+
     border-bottom: 1px solid var(--border);
+
     color: var(--text);
 }
 
@@ -225,10 +369,15 @@ button:hover,
     border-bottom: none;
 }
 
+
+/* Bill */
+
 .bill {
     margin: 16px 0;
     padding: 14px;
+
     background: #FFF6E0;
+
     border: 1px dashed var(--gold);
     border-radius: 8px;
 }
@@ -237,15 +386,21 @@ button:hover,
 .bill h3 {
     display: flex;
     justify-content: space-between;
+    gap: 12px;
     margin: 4px 0;
 }
 
 .bill h3 {
     margin-top: 8px;
     padding-top: 8px;
+
     border-top: 1px solid var(--border);
+
     color: var(--spice-dark);
 }
+
+
+/* Cart Actions */
 
 .actions {
     display: flex;
@@ -259,28 +414,113 @@ button:hover,
     color: var(--spice-dark);
 }
 
+
+/* About and Contact */
+
 #about,
-#contact,
-footer {
+#contact {
     text-align: center;
 }
+
+#about p {
+    max-width: 750px;
+    margin: auto;
+}
+
+#contact a {
+    color: var(--spice-dark);
+    font-weight: 700;
+}
+
+
+/* Footer */
 
 footer {
     background: var(--wood);
     color: var(--gold);
+
     padding: 16px;
+
     border-top: 3px solid var(--gold);
+
     font-size: 0.9rem;
+    text-align: center;
 }
 
+
+/* Keyboard Accessibility */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* Tablet Responsive Design */
+
 @media (max-width: 768px) {
+
     .food-menu {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    nav {
+        gap: 8px;
+    }
+
 }
 
+
+/* Mobile Responsive Design */
+
 @media (max-width: 480px) {
+
     .food-menu {
         grid-template-columns: 1fr;
     }
+
+    main {
+        width: 95%;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .logo-tag {
+        letter-spacing: 0.2em;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }

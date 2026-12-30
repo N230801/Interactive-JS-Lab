@@ -1,134 +1,380 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Bahubali Canteen - Mahishmati Campus Kitchen. Fresh, tasty and affordable food for students and faculty.">
+
     <title>Bahubali Canteen — Mahishmati Campus Kitchen</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap"
         rel="stylesheet">
+
+    <!-- Splitting.js CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/splitting/dist/splitting.css">
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+
+    <!-- Existing libraries -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- New libraries -->
+
+    <!-- Splitting.js -->
+    <script defer
+        src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+
+    <!-- Simple Parallax.js -->
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/simple-parallax-js@5.6.2/dist/simpleParallax.min.js"></script>
+
+    <!-- Particles.js -->
+    <script defer
+        src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Main JavaScript -->
     <script src="script.js" defer></script>
+
 </head>
 
 <body>
 
+    <!-- Header -->
+
     <header>
+
         <a href="#home" class="logo-wrap">
-            <img src="Pasted 30-12-2026 at 15.30.54.png" alt="Bahubali" class="logo-img">
+
+            <!-- Particles around logo -->
+            <div id="logoParticles" aria-hidden="true"></div>
+
+            <img src="Pasted 30-12-2026 at 15.30.54.png"
+                alt="Bahubali"
+                class="logo-img">
+
             <span class="logo-tag">ROYAL CANTEEN</span>
+
         </a>
-        <p class="tagline">Fresh Food, Mighty Taste — Fuel for Every Warrior</p>
+
+        <p class="tagline">
+            Fresh Food, Mighty Taste — Fuel for Every Warrior
+        </p>
+
+        <!-- Navigation -->
 
         <nav>
+
             <a href="#home">Home</a>
+
             <a href="#canteen">Menu</a>
-            <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+
+            <a href="#cart">
+                Cart (<span id="cartCount">0</span>)
+            </a>
+
             <a href="#about">About</a>
+
             <a href="#contact">Contact</a>
+
         </nav>
+
     </header>
 
+
     <main>
+
+        <!-- Home Section -->
+
         <section id="home" class="hero">
-            <h2>Welcome to Mahishmati’s Finest Canteen</h2>
-            <p>Hot, fresh, and pocket-friendly meals served with royal speed.</p>
-            <a href="#canteen" class="btn">Explore the Feast</a>
+
+            <h2 data-splitting>
+                Welcome to Mahishmati’s Finest Canteen
+            </h2>
+
+            <p>
+                Hot, fresh, and pocket-friendly meals served with royal speed.
+            </p>
+
+            <a href="#canteen" class="btn">
+                Explore the Feast
+            </a>
+
         </section>
+
+
+        <!-- Food Menu Section -->
 
         <section id="canteen">
+
             <h2>The Royal Menu</h2>
+
             <div id="foodMenu" class="food-menu">
+
+
+                <!-- Food 1 -->
+
                 <div class="food-card">
+
                     <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto/be4e0e26fdd3f62ecf8e09f57e77d72e"
-                        alt="Kattappa Veg Burger" loading="lazy">
+                        alt="Kattappa Veg Burger"
+                        loading="lazy">
+
                     <h3>Kattappa Veg Burger</h3>
+
                     <p class="price">₹60</p>
-                    <button class="addBtn" data-name="Kattappa Veg Burger" data-price="60">Add to Cart</button>
+
+                    <button class="addBtn"
+                        data-name="Kattappa Veg Burger"
+                        data-price="60">
+
+                        Add to Cart
+
+                    </button>
+
                 </div>
 
+
+                <!-- Food 2 -->
+
                 <div class="food-card">
+
                     <img src="https://images.unsplash.com/photo-1670952606267-f8389525e83b?auto=format&fit=crop&w=800&q=80"
-                        alt="Mahishmati Pizza" loading="lazy">
+                        alt="Mahishmati Pizza"
+                        loading="lazy">
+
                     <h3>Mahishmati Pizza</h3>
+
                     <p class="price">₹120</p>
-                    <button class="addBtn" data-name="Mahishmati Pizza" data-price="120">Add to Cart</button>
+
+                    <button class="addBtn"
+                        data-name="Mahishmati Pizza"
+                        data-price="120">
+
+                        Add to Cart
+
+                    </button>
+
                 </div>
 
+
+                <!-- Food 3 -->
+
                 <div class="food-card">
+
                     <img src="https://bynder.onthebeach.co.uk/cdn-cgi/image/width%3D1400%2Cquality%3D80%2Cfit%3Dcover%2Cformat%3Dauto/m/71631ab52c7d913c/original/ibis-Muenchen-City-Sued-Restaurant-44.jpg"
-                        alt="Bhallala Grilled Sandwich" loading="lazy">
+                        alt="Bhallala Sandwich"
+                        loading="lazy">
+
                     <h3>Bhallala Sandwich</h3>
+
                     <p class="price">₹50</p>
-                    <button class="addBtn" data-name="Bhallala Sandwich" data-price="50">Add to Cart</button>
+
+                    <button class="addBtn"
+                        data-name="Bhallala Sandwich"
+                        data-price="50">
+
+                        Add to Cart
+
+                    </button>
+
                 </div>
 
+
+                <!-- Food 4 -->
+
                 <div class="food-card">
+
                     <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80"
-                        alt="Devasena Crispy Fries" loading="lazy">
+                        alt="Devasena Fries"
+                        loading="lazy">
+
                     <h3>Devasena Fries</h3>
+
                     <p class="price">₹80</p>
-                    <button class="addBtn" data-name="Devasena Fries" data-price="80">Add to Cart</button>
+
+                    <button class="addBtn"
+                        data-name="Devasena Fries"
+                        data-price="80">
+
+                        Add to Cart
+
+                    </button>
+
                 </div>
 
+
+                <!-- Food 5 -->
+
                 <div class="food-card">
+
                     <img src="https://images.unsplash.com/photo-1642647391072-6a2416f048e5?auto=format&fit=crop&w=800&q=80"
-                        alt="Sivagami Cold Coffee" loading="lazy">
+                        alt="Sivagami Cold Coffee"
+                        loading="lazy">
+
                     <h3>Sivagami Cold Coffee</h3>
+
                     <p class="price">₹70</p>
-                    <button class="addBtn" data-name="Sivagami Cold Coffee" data-price="70">Add to Cart</button>
+
+                    <button class="addBtn"
+                        data-name="Sivagami Cold Coffee"
+                        data-price="70">
+
+                        Add to Cart
+
+                    </button>
+
                 </div>
 
+
+                <!-- Food 6 -->
+
                 <div class="food-card">
+
                     <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?auto=format&fit=crop&w=800&q=80"
-                        alt="Amarendra Choco Shake" loading="lazy">
+                        alt="Amarendra Shake"
+                        loading="lazy">
+
                     <h3>Amarendra Shake</h3>
+
                     <p class="price">₹90</p>
-                    <button class="addBtn" data-name="Amarendra Shake" data-price="90">Add to Cart</button>
+
+                    <button class="addBtn"
+                        data-name="Amarendra Shake"
+                        data-price="90">
+
+                        Add to Cart
+
+                    </button>
+
                 </div>
+
+
             </div>
+
         </section>
+
+
+        <!-- Shopping Cart Section -->
 
         <section id="cart">
+
             <h2>Your Feast Cart</h2>
-            <div id="cartItems">Your cart is empty.</div>
+
+            <div id="cartItems" aria-live="polite">
+                Your cart is empty.
+            </div>
+
+
+            <!-- Bill -->
 
             <div class="bill">
-                <p><span>Subtotal</span><span>₹<span id="subtotal">0.00</span></span></p>
-                <p><span>GST (5%)</span><span>₹<span id="gst">0.00</span></span></p>
-                <p><span>Royal Discount</span><span>-₹<span id="discount">0.00</span></span></p>
-                <h3><span>Final Total</span><span>₹<span id="finalTotal">0.00</span></span></h3>
+
+                <p>
+                    <span>Subtotal</span>
+                    <span>₹<span id="subtotal">0.00</span></span>
+                </p>
+
+                <p>
+                    <span>GST (5%)</span>
+                    <span>₹<span id="gst">0.00</span></span>
+                </p>
+
+                <p>
+                    <span>Royal Discount</span>
+                    <span>-₹<span id="discount">0.00</span></span>
+                </p>
+
+                <h3>
+                    <span>Final Total</span>
+                    <span>₹<span id="finalTotal">0.00</span></span>
+                </h3>
+
             </div>
+
+
+            <!-- Cart Actions -->
 
             <div class="actions">
-                <button id="discountBtn" class="btn-gold">10% Royal Discount</button>
-                <button id="clearCartBtn" class="btn-muted">Clear Cart</button>
-                <button id="orderBtn">Place Order</button>
+
+                <button id="discountBtn" class="btn-gold">
+                    10% Royal Discount
+                </button>
+
+                <button id="clearCartBtn" class="btn-muted">
+                    Clear Cart
+                </button>
+
+                <button id="orderBtn">
+                    Place Order
+                </button>
+
             </div>
-            <p id="orderResult"></p>
+
+            <p id="orderResult" aria-live="polite"></p>
+
         </section>
+
+
+        <!-- About Section -->
 
         <section id="about">
+
             <h2>About Bahubali Canteen</h2>
-            <p>Serving freshly cooked, hygienic, and affordable canteen meals for students and faculty — built with the
-                spirit of Mahishmati hospitality.</p>
+
+            <p>
+                Serving freshly cooked, hygienic, and affordable canteen
+                meals for students and faculty — built with the
+                spirit of Mahishmati hospitality.
+            </p>
+
         </section>
+
+
+        <!-- Contact Section -->
 
         <section id="contact">
+
             <h2>Contact Us</h2>
-            <p>Email: Bahubalicanteen@gmail.com | Location: Nuzvid</p>
+
+            <p>
+                Email:
+                <a href="mailto:Bahubalicanteen@gmail.com">
+                    Bahubalicanteen@gmail.com
+                </a>
+                |
+                Location: Nuzvid
+            </p>
+
         </section>
+
     </main>
 
+
+    <!-- Footer -->
+
     <footer>
-        <p>Bahubali Royal Canteen &bull; Jai Mahishmati</p>
+
+        <p>
+            Bahubali Royal Canteen &bull; Jai Mahishmati
+        </p>
+
     </footer>
+
 
 </body>
 

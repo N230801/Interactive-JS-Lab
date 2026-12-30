@@ -1,236 +1,108 @@
-
 "use strict";
 
-// Food Menu and Cart
-
 const gstRate = 0.05;
-
 let cartItems = [];
 let discountApplied = false;
 
-
-// Add food to cart
+// Subtle GSAP entrance for the Baahubali logo & food cards
+window.addEventListener("DOMContentLoaded", () => {
+    if (window.gsap) {
+        gsap.from(".logo-wrap", { y: -20, opacity: 0, duration: 0.8, ease: "power2.out" });
+        gsap.from(".food-card", { y: 20, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" });
+    }
+});
 
 function addToCart(name, price) {
-
-    let existingItem = cartItems.find(function (item) {
-        return item.name === name;
-    });
-
-    if (existingItem) {
-        existingItem.quantity++;
-    } else {
-        cartItems.push({
-            name: name,
-            price: price,
-            quantity: 1
-        });
-    }
-
+    const existing = cartItems.find((item) => item.name === name);
+    existing ? existing.quantity++ : cartItems.push({ name, price, quantity: 1 });
     displayCart();
 }
-
-
-// Remove food from cart
 
 function removeFromCart(name) {
-
-    cartItems = cartItems.filter(function (item) {
-        return item.name !== name;
-    });
-
+    cartItems = cartItems.filter((item) => item.name !== name);
     displayCart();
 }
 
-
-// Calculate bill
-
 function calculateBill() {
-
-    let subtotal = 0;
-
-    for (let item of cartItems) {
-        subtotal += item.price * item.quantity;
-    }
-
-    let gst = subtotal * gstRate;
-
-    let discount = discountApplied ? subtotal * 0.10 : 0;
-
-    let finalTotal = subtotal + gst - discount;
-
-    return {
-        subtotal: subtotal,
-        gst: gst,
-        discount: discount,
-        finalTotal: finalTotal
-    };
+    const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const gst = subtotal * gstRate;
+    const discount = discountApplied ? subtotal * 0.10 : 0;
+    return { subtotal, gst, discount, finalTotal: subtotal + gst - discount };
 }
 
-
-// Display cart items
-
 function displayCart() {
-
-    let cart = document.getElementById("cart");
-
+    const cart = document.getElementById("cartItems");
+    const count = document.getElementById("cartCount");
     cart.innerHTML = "";
 
     if (cartItems.length === 0) {
-
         cart.textContent = "Your cart is empty.";
-
     } else {
+        cartItems.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "cart-item";
+            row.innerHTML = `<span>${item.name} — ₹${item.price} × ${item.quantity} = ₹${item.price * item.quantity}</span>`;
 
-        for (let item of cartItems) {
-
-            let itemDiv = document.createElement("div");
-
-            itemDiv.className = "cart-item";
-
-            let itemText = document.createElement("span");
-
-            itemText.textContent =
-                item.name + " - ₹" + item.price +
-                " x " + item.quantity +
-                " = ₹" + (item.price * item.quantity);
-
-            let removeButton = document.createElement("button");
-
-            removeButton.textContent = "Remove";
-
-            removeButton.addEventListener("click", function () {
-                removeFromCart(item.name);
-            });
-
-            itemDiv.appendChild(itemText);
-
-            itemDiv.appendChild(removeButton);
-
-            cart.appendChild(itemDiv);
-        }
+            const btn = document.createElement("button");
+            btn.textContent = "Remove";
+            btn.onclick = () => removeFromCart(item.name);
+            row.appendChild(btn);
+            cart.appendChild(row);
+        });
     }
 
+    count.textContent = cartItems.reduce((sum, item) => sum + item.quantity, 0);
     updateBill();
 }
-
-
-// Update bill
 
 function updateBill() {
-
-    let bill = calculateBill();
-
-    document.getElementById("subtotal").textContent =
-        bill.subtotal.toFixed(2);
-
-    document.getElementById("gst").textContent =
-        bill.gst.toFixed(2);
-
-    document.getElementById("discount").textContent =
-        bill.discount.toFixed(2);
-
-    document.getElementById("finalTotal").textContent =
-        bill.finalTotal.toFixed(2);
+    const bill = calculateBill();
+    document.getElementById("subtotal").textContent = bill.subtotal.toFixed(2);
+    document.getElementById("gst").textContent = bill.gst.toFixed(2);
+    document.getElementById("discount").textContent = bill.discount.toFixed(2);
+    document.getElementById("finalTotal").textContent = bill.finalTotal.toFixed(2);
 }
 
-
-// Add food using event delegation
-
-document.getElementById("foodMenu").addEventListener("click", function (event) {
-
-    if (event.target.classList.contains("addBtn")) {
-
-        let name = event.target.dataset.name;
-
-        let price = Number(event.target.dataset.price);
-
-        addToCart(name, price);
-    }
-
+document.getElementById("foodMenu").addEventListener("click", (e) => {
+    if (!e.target.classList.contains("addBtn")) return;
+    addToCart(e.target.dataset.name, Number(e.target.dataset.price));
 });
 
-
-// Apply discount
-
-document.getElementById("discountBtn").addEventListener("click", function () {
-
-    if (cartItems.length === 0) {
-
-        alert("Please add food items before applying discount.");
-
-        return;
-    }
-
-    if (discountApplied) {
-
-        alert("Discount has already been applied.");
-
-        return;
-    }
-
+document.getElementById("discountBtn").addEventListener("click", () => {
+    if (!cartItems.length) return Swal.fire("Empty Cart", "Add some food first!", "info");
+    if (discountApplied) return Swal.fire("Already Applied", "10% Royal Discount is active.", "warning");
     discountApplied = true;
-
     updateBill();
-
-    document.getElementById("orderResult").textContent =
-        "10% discount applied successfully.";
+    document.getElementById("orderResult").textContent = "10% Royal Discount applied!";
 });
 
-
-// Clear cart
-
-document.getElementById("clearCartBtn").addEventListener("click", function () {
-
+document.getElementById("clearCartBtn").addEventListener("click", () => {
     cartItems = [];
-
     discountApplied = false;
-
     displayCart();
-
-    document.getElementById("orderResult").textContent =
-        "Cart cleared successfully.";
+    document.getElementById("orderResult").textContent = "Cart cleared.";
 });
 
+document.getElementById("orderBtn").addEventListener("click", async () => {
+    if (!cartItems.length) return Swal.fire("Empty Cart", "Please add food items first.", "info");
 
-// Place order
+    const { finalTotal } = calculateBill();
+    const res = await Swal.fire({
+        title: "Confirm Royal Feast?",
+        text: `Final Bill: ₹${finalTotal.toFixed(2)}`,
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#B93822",
+        confirmButtonText: "Place Order"
+    });
 
-document.getElementById("orderBtn").addEventListener("click", function () {
-
-    if (cartItems.length === 0) {
-
-        alert("Your cart is empty. Please add food items.");
-
-        return;
-    }
-
-    let bill = calculateBill();
-
-    let confirmation = confirm(
-        "Your final bill is ₹" + bill.finalTotal.toFixed(2) +
-        ". Do you want to place your order?"
-    );
-
-    if (confirmation) {
-
-        document.getElementById("orderResult").textContent =
-            "Your order has been placed successfully! Total: ₹" +
-            bill.finalTotal.toFixed(2);
-
+    if (res.isConfirmed) {
+        if (window.confetti) confetti({ particleCount: 90, spread: 70, colors: ["#DFA22A", "#B93822", "#FDF5E6"] });
+        document.getElementById("orderResult").textContent = `Order placed! Total: ₹${finalTotal.toFixed(2)} — Jai Mahishmati!`;
         cartItems = [];
-
         discountApplied = false;
-
         displayCart();
-
-    } else {
-
-        document.getElementById("orderResult").textContent =
-            "Order cancelled.";
     }
 });
-
-
-// Initial cart display
 
 displayCart();
